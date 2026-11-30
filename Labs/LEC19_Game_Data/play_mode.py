@@ -12,8 +12,8 @@ def handle_events():
             return
         elif event.type == SDL_KEYDOWN and event.key == SDLK_ESCAPE:
             game_framework.quit()
-        # [실습 4] S 키를 누르면 game_world.save() 를 불러서 현재 게임을 저장한다.
-        # fill here
+        elif event.type == SDL_KEYDOWN and event.key == SDLK_s:
+            game_world.save()
         else:
             common.boy.handle_event(event)
 

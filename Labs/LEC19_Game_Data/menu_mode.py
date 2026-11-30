@@ -1,4 +1,5 @@
 import os
+import tomllib
 
 from pico2d import *
 import game_framework
@@ -44,7 +45,13 @@ def create_new_world():
     game_world.add_object(common.boy)
     game_world.add_collision_pair('boy:ball', common.boy, None)
 
+    with open('zombie_data.toml', 'rb') as f:
+        zombies_data = tomllib.load(f)['zombies']
 
+    for data in zombies_data:
+        zombie = Zombie(**data)
+        game_world.add_object(zombie, 1)
+        game_world.add_collision_pair('zombie:ball', zombie, None)
 
     for ball in balls:
         game_world.add_collision_pair('boy:ball', None, ball)
@@ -52,7 +59,8 @@ def create_new_world():
 
 
 def load_saved_world():
-    pass
+    game_world.load()
+    common.boy = next((o for o in game_world.all_objects() if isinstance(o, Boy)), None)
 
 
 def handle_events():
