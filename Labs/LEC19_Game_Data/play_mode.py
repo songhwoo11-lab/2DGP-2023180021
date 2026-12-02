@@ -19,7 +19,6 @@ def handle_events():
 
 
 def init():
-    # [LEC19] 게임 월드는 메뉴에서 만든다. (N: 새로 만들기 / L: 저장 파일에서 불러오기)
     pass
 
 
